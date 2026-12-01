@@ -12,13 +12,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>มหาชัย ซาวน่า</title>
+
 	<link rel="stylesheet" href="style.css">
 	<link rel="stylesheet" href="style2.css">
 	<link rel="stylesheet" href="style3.css">
 	<link rel="stylesheet" href="style4.css">
-
-    <script src="mqtt.min.js"></script>
-	<script src="msgpack.min.js"></script>
+	<link rel="stylesheet" href="style5.css">
+	<link rel="stylesheet" href="style6.css">
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 </head>
 <body>
 
@@ -53,21 +54,21 @@
 						<div class="timestamp-container">
 							<div class="ts-item ts-hot-water"><span>Status :</span></div>	
 							<div class="ts-item ts-hot-water">
-								<span class="sauna-icon offline" id="status-hot-water">♨️</span>
+								<span class="sauna-icon offline" id="status-CThotwater">♨️</span>
 								<!-- ดวงไฟวงกลมสถานะ Config บ่อน้ำร้อน (เริ่มต้นเป็นสีเทา ⚪) -->
-								<span id="config-status-hot" class="config-emoji-dot">⚪</span>
+								<span id="status-DPhot" class="config-emoji-dot">⚪</span>
 								<span id="ts-hot">--:--:--</span>
 							</div>
 							<div class="ts-item ts-cold-water">
-								<span class="sauna-icon offline" id="status-cold-water">❄️</span>
+								<span class="sauna-icon offline" id="status-CTcoldwater">❄️</span>
 								<!-- ดวงไฟวงกลมสถานะ Config บ่อน้ำเย็น (เริ่มต้นเป็นสีเทา ⚪) -->
-								<span id="config-status-cold" class="config-emoji-dot">⚪</span>
+								<span id="status-DPcold" class="config-emoji-dot">⚪</span>
 								<span id="ts-cold">--:--:--</span>
 							</div>
 							<div class="ts-item ts-sauna-room">
-								<span class="sauna-icon offline" id="status-sauna">🧱</span>
+								<span class="sauna-icon offline" id="status-CTsauna">🧱</span>
 								<!-- ดวงไฟวงกลมสถานะ Config ห้องซาวน่า (เริ่มต้นเป็นสีเทา ⚪) -->
-								<span id="config-status-sauna" class="config-emoji-dot">⚪</span>
+								<span id="status-DPsauna" class="config-emoji-dot">⚪</span>
 								<span id="ts-sauna">--:--:--</span>
 							</div>
 						</div>
@@ -89,127 +90,351 @@
 					<span id="ShowUser">กำลังตรวจสอบสถานะระบบ...</span><button id="logoutBtn" class="system-logout-trigger-btn" style="padding: 6px 14px; font-size: 11px; margin: 0;">ออกจากระบบ (Logout)</button>
 				</div>
 				<div class="sub-tab-content">
-					<div id="panel-sauna" class="dynamic-control-panel">
-						<div class="control-panel-border-box">
-							<div class="control-panel-grid12x6">
-								<div class="grid-item-container area-r1-online"><div class="led-group-left"><div class="led-node red" id="led-9"></div><span class="led-mini-label">Online</span></div></div>
-								<div class="grid-item-container area-r1-overheat"><div class="led-node red" id="led-8"></div><span class="status-label">Overheat</span></div>
-								<div class="grid-item-container area-r1-wait"><div class="led-node red" id="led-2"></div><span class="status-label">Wait</span></div>
-								<div class="grid-item-container area-r1-interlock"><div class="led-node red" id="led-7"></div><span class="status-label">Interlock</span></div>
-								<div class="grid-item-container area-r1-lastupdate"><span class="status-label" id="panel-sauna-update">--:--:--</span></div>
-								<div class="grid-item-container area-r23-display-time"><div class="seven-segment" id="sauna-timer">--:--</div><span class="display-label">Time Remaining</span></div>
-								<div class="grid-item-container area-r2-heater"><div class="led-node red" id="led-3"></div><span class="status-label" style="font-size: 14px !important;">⚡</span></div>
-								<div class="grid-item-container area-r3-ntc"><div class="led-node red" id="led-6"></div><span class="status-label" style="font-size: 14px !important;">🌡️</span></div>
-								<div class="grid-item-container area-r23-display-temp"><div class="seven-segment" id="sauna-temp">---°C</div><span class="display-label">Room Temperature</span></div>
-								<div class="grid-item-container area-r4-blank1">
-									<label class="sauna-switch"><input type="checkbox" id="Sauna-toggle-Display" checked><span class="sauna-slider"></span></label>
-									<span class="status-label">เปิด-ปิด Display</span>
+					<div id="central-nav-tabs" class="central-nav-wrapper" style="display: none;">
+						<button id="tab-btn-monitor" class="inner-tab-btn active" onclick="window.switchInnerTab('monitor')">Monitor</button>
+						<button id="tab-btn-display" class="inner-tab-btn" onclick="window.switchInnerTab('display')">Display</button>
+						<button id="tab-btn-control" class="inner-tab-btn" onclick="window.switchInnerTab('control')">Control</button>
+					</div>
+					<div id="inner-tab-content-monitor" class="inner-panel-view active-view" style="display: none;">
+						<div id="panel-monitor-hot" class="dynamic-control-panel" style="display: none !important;">
+							<div class="device-card-hot" data-device-id="" data-device-role="">
+								<div class="card-header">
+									<div class="header-left">
+										<span class="device-id"></span>
+										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
+									</div>
+									<span class="role-badge">Hot Water</span>
 								</div>
-								<div class="grid-item-container area-r4-led-a"><div class="led-node red" id="led-4"></div><span class="status-label">A</span></div>
-								<div class="grid-item-container area-r4-led-b"><div class="led-node red" id="led-5"></div><span class="status-label">B</span></div>
-								<div class="grid-item-container area-r4-led-light"><div class="led-node red" id="led-1"></div><span class="status-label">Light</span></div>
-								<div class="grid-item-container area-r4-blank2"></div>
-								<div class="grid-item-container area-r56-btn-cf"><button class="btn-panel btn-circle-unit" id="btn-unit"><div class="unit-toggle-top-row">°C</div><div class="unit-toggle-bottom-row">°F</div></button></div>
-								<div class="grid-item-container area-r56-btn-mode"><button class="btn-panel btn-circle-text" id="btn-mode">MODE</button></div>
-								<div class="grid-item-container area-r56-btn-light"><button class="btn-panel btn-circle-text" id="btn-light">LIGHT</button></div>
-								<div class="grid-item-container area-r56-btn-power"><button class="btn-panel btn-circle-stop" id="btn-power"><span class="red-square-icon"></span></button></div>
-							</div>
-						</div>
-							
-						<div class="sauna-parameter-form-box">
-							<h3 class="form-section-header">การตั้งค่าระบบซาวน่า&nbsp;<label id="LabelVer"></label></h3>
-							<div class="form-inputs-layout-grid">
-								<div class="input-field-group">
-									<label>อุณหภูมิเป้าหมาย</label>
-									<input type="number" id="input-temp-target" min="25" max="115" step="1" placeholder="50">
+								<div class="card-body">
+									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Heater Online</span><span class="stat-value">--:--</span></div>
 								</div>
-								<div class="input-field-group">
-									<label>ความต่างอุณหภูมิ</label>
-									<input type="number" id="input-hysteresis" min="1" max="10" step="1" placeholder="1">
-								</div>
-								<div class="input-field-group">
-									<label>เวลา Count Down </label>
-									<div class="countdown-stepper-container" style="display: flex; align-items: center; gap: 4px; width: 100%;">
-										<button type="button" id="btn-countdown-minus" class="sauna-step-action-btn">-</button>
-										<input type="text" id="input-countdown" placeholder="01:00" readonly style="text-align: center; font-family: monospace; font-weight: 700; flex: 1;">
-										<button type="button" id="btn-countdown-plus" class="sauna-step-action-btn">+</button>
+								<div class="error-expandable">
+									<div class="error-list-wrapper">
+										<div class="error-list">
+											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
+										</div>
 									</div>
 								</div>
-								<div class="input-field-group">
-									<label>NTC Beta</label>
-									<input type="number" id="input-ntc-beta" step="1" placeholder="3950">
+							</div>
+						</div>
+						<div id="panel-monitor-cold" class="dynamic-control-panel" style="display: none !important;">
+							<div class="device-card-cold" data-device-id="" data-device-role="">
+								<div class="card-header">
+									<div class="header-left">
+										<span class="device-id"></span>
+										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
+									</div>
+									<span class="role-badge">Cold Water</span>
 								</div>
-								<div class="input-field-group">
-									<label>NTC R25</label>
-									<input type="number" id="input-ntc-r25" step="1" placeholder="10000">
+								<div class="card-body">
+									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Chiller Online</span><span class="stat-value">--:--</span></div>
 								</div>
-								<div class="input-field-group">
-									<label>R Series</label>
-									<input type="number" id="input-rseries" step="1" placeholder="10000">
+								<div class="error-expandable">
+									<div class="error-list-wrapper">
+										<div class="error-list">
+											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
+										</div>
+									</div>
 								</div>
 							</div>
-							<div style="display: flex; justify-content: flex-end; margin-top: 16px;">
-								<span id="sauna-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
-								<button id="btn-save-sauna-config" class="sauna-form-save-btn">บันทึกตั้งค่าซาวน่า</button>
+						</div>
+						<div id="panel-monitor-sauna" class="dynamic-control-panel" style="display: none !important;">
+							<div class="device-card-sauna" data-device-id="" data-device-role="">
+								<div class="card-header">
+									<div class="header-left">
+										<span class="device-id"></span>
+										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
+									</div>
+									<span class="role-badge">Sauna</span>
+								</div>
+								<div class="card-body">
+									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
+									<div class="stat-row"><span class="stat-label">Heater Online</span><span class="stat-value">--:--</span></div>
+								</div>
+								<div class="error-expandable">
+									<div class="error-list-wrapper">
+										<div class="error-list">
+											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
+											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
+										</div>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
+					<div id="inner-tab-content-display" class="inner-panel-view" style="display: none;">
+        
+<!-- ================= ♨️ [Draft ครั้งที่ 16] จอแสดงผลบ่อน้ำร้อน ================= -->
+<div id="panel-DPhot" class="dynamic-control-panel" style="display: none !important;">
+    <div class="water-parameter-form-box themed-hot-panel">
+        <h3 class="water-form-header">จอแสดงผลบ่อน้ำร้อน&nbsp;<span id="DPhotLabelVer"></span></h3>								
+        <div class="water-control-row">
+            <div class="water-toggle-group"><label>เปิด-ปิด LED</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-led" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-slider-group"><label>ระดับความสว่าง LED: <span id="hot-label-bright">70</span> (brightness)</label><input type="range" id="hot-slider-bright" min="1" max="255" value="70" class="water-range-slider"></div>
+        </div>
+        <div class="water-control-row" style="margin-top: 14px;">
+            <div class="water-toggle-group"><label>ตั้งเวลาเปิด-ปิดอัตโนมัติ</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-auto" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-time-inputs">
+                <div class="time-box-item"><label>เวลาเปิด (ON)</label><input type="time" id="hot-time-on" value="09:00"></div>
+                <div class="time-box-item"><label>เวลาปิด (OFF)</label><input type="time" id="hot-time-off" value="09:01"></div>
+            </div>
+        </div>
+		<div id="hot-Display-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+			<div id="hot-SetTime-master-box" class="water-toggle-group" style="display: none;"><label>ตั้งเวลาโดยเวลาเครื่อง</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-setTimeLocal" checked><span class="sauna-slider"></span></label></div>
+			<div id="hot-DisplayMode-master-box" class="water-slider-group"><label>รูปแบบการแสดงผล</label><input type="number" id="hot-input-displaymode" min="1" max="3" value=1></div>
+		</div>
+        <!-- น้ำร้อน NTC 1 -->
+        <div id="hot-adj1-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+            <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 1</label></div>
+            <div class="water-slider-group"><label>ปรับชดเชยอุณหภูมิ: <span id="hot-label-AdjTemp">0.0</span></label><input type="range" id="hot-slider-AdjTemp" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+        </div>
+        <div class="water-ntc-grid-layout" id="hot-ntc1-inputs-box">
+            <div class="input-field-group"><label>NTC Beta</label><input type="number" id="hot-input-ntc-beta" value="3950"></div>
+            <div class="input-field-group"><label>NTC R25</label><input type="number" id="hot-input-ntc-r25" value="10000"></div>
+            <div class="input-field-group"><label>R Series</label><input type="number" id="hot-input-rseries" value="10000"></div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 2 (ซ่อนทั้งหมดรวมสวิตช์และสไลเดอร์เป็นค่าเริ่มต้นเพื่อรอ JS ประเมินผล) -->
+        <div id="hot-ntc2-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none";>
+                <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 2</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-NE2" checked><span class="sauna-slider"></span></label></div>
+                <div class="water-slider-group"><label>ปรับชดเชยอุณหภูมิ: <span id="hot-label-AdjTemp2">0.0</span></label><input type="range" id="hot-slider-AdjTemp2" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="hot-ntc2-inputs-box" style="display: none;">
+                <div class="input-field-group"><label>NTC 2 Beta</label><input type="number" id="hot-input2-ntc-beta" value="3950"></div>
+                <div class="input-field-group"><label>NTC 2 R25</label><input type="number" id="hot-input2-ntc-r25" value="10000"></div>
+                <div class="input-field-group"><label>R 2 Series</label><input type="number" id="hot-input2-rseries" value="10000"></div>
+            </div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 3 (ซ่อนทั้งหมดรวมสวิตช์และสไลเดอร์เป็นค่าเริ่มต้นเพื่อรอ JS ประเมินผล) -->
+        <div id="hot-ntc3-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none";>
+                <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 3</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-NE3" checked><span class="sauna-slider"></span></label></div>
+                <div class="water-slider-group"><label>ปรับชดเชยอุณหภูมิ: <span id="hot-label-AdjTemp3">0.0</span></label><input type="range" id="hot-slider-AdjTemp3" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="hot-ntc3-inputs-box" style="display: none;">
+                <div class="input-field-group"><label>NTC 3 Beta</label><input type="number" id="hot-input3-ntc-beta" value="3950"></div>
+                <div class="input-field-group"><label>NTC 3 R25</label><input type="number" id="hot-input3-ntc-r25" value="10000"></div>
+                <div class="input-field-group"><label>R 3 Series</label><input type="number" id="hot-input3-rseries" value="10000"></div>
+            </div>
+        </div>
+        
+        <div class="water-action-end"><span id="DPhot-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span><button id="btn-save-hot-config" class="water-form-save-btn">บันทึกจอแสดงผลน้ำร้อน</button></div>
+    </div>
+</div>
+
+<!-- ================= ❄️ [Draft ครั้งที่ 16] จอแสดงผลบ่อน้ำเย็น ================= -->
+<div id="panel-DPcold" class="dynamic-control-panel" style="display: none !important;">
+    <div class="water-parameter-form-box themed-cold-panel">
+        <h3 class="water-form-header">จอแสดงผลบ่อน้ำเย็น&nbsp;<span id="DPcoldLabelVer"></span></h3>
+        <div class="water-control-row"><div class="water-toggle-group"><label>เปิด-ปิด LED</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-led" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-slider-group"><label>ระดับความสว่าง LED: <span id="cold-label-bright">70</span> (brightness)</label><input type="range" id="cold-slider-bright" min="1" max="255" value="70" class="water-range-slider"></div>
+        </div>
+        <div class="water-control-row" style="margin-top: 14px;">
+            <div class="water-toggle-group"><label>ตั้งเวลาเปิด-ปิด</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-auto" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-time-inputs">
+                <div class="time-box-item"><label>เวลาเปิด (ON)</label><input type="time" id="cold-time-on" value="09:00"></div>
+                <div class="time-box-item"><label>เวลาปิด (OFF)</label><input type="time" id="cold-time-off" value="09:01"></div>
+            </div>
+        </div>
+        <div id="cold-Display-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+			<div id="cold-SetTime-master-box" class="water-toggle-group" style="display: none;"><label>ตั้งเวลาโดยเวลาเครื่อง</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-setTimeLocal" checked><span class="sauna-slider"></span></label></div>
+			<div id="cold-DisplayMode-master-box" class="water-slider-group"><label>รูปแบบการแสดงผล</label><input type="number" id="cold-input-displaymode" min="1" max="3" value=1></div>
+		</div>
+        <!-- น้ำเย็น NTC 1 -->
+        <div id="cold-adj1-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+            <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 1</label></div>
+            <div class="water-slider-group"><label>ปรับอุณหภูมิ: <span id="cold-label-AdjTemp">0.0</span> </label><input type="range" id="cold-slider-AdjTemp" min="-10" max="5" step="0.1" value="0.0" class="water-range-slider"></div>
+        </div>
+        <div class="water-ntc-grid-layout" id="cold-ntc1-inputs-box">
+            <div class="water-input-item"><label>NTC Beta</label><input type="number" id="cold-input-beta" placeholder="3545"></div>
+            <div class="water-input-item"><label>NTC R25</label><input type="number" id="cold-input-r25" placeholder="10000"></div>
+            <div class="water-input-item"><label>R Series</label><input type="number" id="cold-input-rfixed" placeholder="10000"></div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 2 บ่อน้ำเย็น -->
+        <div id="cold-ntc2-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none";>
+                <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 2</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-NE2" checked><span class="sauna-slider"></span></label></div>
+                <div class="water-slider-group"><label>ปรับอุณหภูมิ: <span id="cold-label-AdjTemp2">0.0</span> </label><input type="range" id="cold-slider-AdjTemp2" min="-10" max="5" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="cold-ntc2-inputs-box" style="display: none;">
+                <div class="water-input-item"><label>NTC 2 Beta</label><input type="number" id="cold-input2-beta" placeholder="3545"></div>
+                <div class="water-input-item"><label>NTC 2 R25</label><input type="number" id="cold-input2-r25" placeholder="10000"></div>
+                <div class="water-input-item"><label>R 2 Series</label><input type="number" id="cold-input2-rfixed" placeholder="10000"></div>
+            </div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 3 บ่อน้ำเย็น -->
+        <div id="cold-ntc3-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none";>
+                <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 3</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-NE3" checked><span class="sauna-slider"></span></label></div>
+                <div class="water-slider-group"><label>ปรับอุณหภูมิ: <span id="cold-label-AdjTemp3">0.0</span> </label><input type="range" id="cold-slider-AdjTemp3" min="-10" max="5" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="cold-ntc3-inputs-box" style="display: none;">
+                <div class="water-input-item"><label>NTC 3 Beta</label><input type="number" id="cold-input3-beta" placeholder="3545"></div>
+                <div class="water-input-item"><label>NTC 3 R25</label><input type="number" id="cold-input3-r25" placeholder="10000"></div>
+                <div class="water-input-item"><label>R 3 Series</label><input type="number" id="cold-input3-rfixed" placeholder="10000"></div>
+            </div>
+        </div>
+
+
+
+        <div class="water-action-end"><span id="DPcold-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span><button id="btn-save-cold-config" class="water-form-save-btn">บันทึกจอแสดงผลน้ำเย็น</button></div>
+    </div>
+</div>
+
+
+<!-- ================= 🧱 [Draft ครั้งที่ 16] จอแสดงผลห้องซาวน่า ================= -->
+<div id="panel-DPsauna" class="dynamic-control-panel" style="display: none !important;">
+    <div class="water-parameter-form-box themed-sauna-panel">
+        <h3 class="water-form-header">จอแสดงผลซาวน่า&nbsp;<span id="DPsaunaLabelVer"></span></h3>
+        <div class="water-control-row">
+            <div class="water-toggle-group"><label>เปิด-ปิด LED</label><label class="sauna-switch"><input type="checkbox" id="sauna-toggle-led" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-slider-group"><label>ระดับความสว่าง LED: <span id="sauna-label-bright">70</span> (brightness)</label><input type="range" id="sauna-slider-bright" min="1" max="255" value="70" class="water-range-slider"></div>
+        </div>
+        <div class="water-control-row" style="margin-top: 14px;">
+            <div class="water-toggle-group"><label>ตั้งเวลาเปิด-ปิด</label><label class="sauna-switch"><input type="checkbox" id="sauna-toggle-auto" checked><span class="sauna-slider"></span></label></div>
+            <div class="water-time-inputs">
+                <div class="time-box-item"><label>เวลาเปิด (ON)</label><input type="time" id="sauna-time-on" value="09:00"></div>
+                <div class="time-box-item"><label>เวลาปิด (OFF)</label><input type="time" id="sauna-time-off" value="09:01"></div>
+            </div>
+        </div>
+        <div id="sauna-Display-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+			<div id="sauna-SetTime-master-box" class="water-toggle-group" style="display: none;"><label>ตั้งเวลาโดยเวลาเครื่อง</label><label class="sauna-switch"><input type="checkbox" id="sauna-toggle-setTimeLocal" checked><span class="sauna-slider"></span></label></div>
+			<div id="sauna-DisplayMode-master-box" class="water-slider-group"><label>รูปแบบการแสดงผล</label><input type="number" id="sauna-input-displaymode" min="1" max="3" value=1></div>
+		</div>
+        <!-- ซาวน่า NTC 1 (ปรับช่วงค่าชดเชยอุณหภูมิเป็น -5 ถึง 10) -->
+        <div id="sauna-adj1-master-box" class="water-control-row" style="margin-top: 14px;display: none;">
+            <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 1</label></div>
+            <div class="water-slider-group"><label>ปรับอุณหภูมิ: <span id="sauna-label-AdjTemp">0.0</span> </label><input type="range" id="sauna-slider-AdjTemp" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+        </div>
+        <div class="water-ntc-grid-layout" id="sauna-ntc1-inputs-box">
+            <div class="water-input-item"><label>NTC Beta</label><input type="number" id="sauna-input-beta" placeholder="3545"></div>
+            <div class="water-input-item"><label>NTC R25</label><input type="number" id="sauna-input-r25" placeholder="10000"></div>
+            <div class="water-input-item"><label>R Series</label><input type="number" id="sauna-input-rfixed" placeholder="10000"></div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 2 (ซ่อนทั้งหมดรวมสวิตช์และสไลเดอร์ เพื่อรอกระบวนการเช็กเวอร์ชันจาก JavaScript) -->
+        <div id="sauna-ntc2-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none;">
+                <div class="water-toggle-group"><label></label><label class="sauna-switch">NTC 2</label><label class="sauna-switch"><input type="checkbox" id="sauna-toggle-NE2" checked><span class="sauna-slider"></span></label></div>
+                <!-- ปรับช่วงค่าชดเชยอุณหภูมิเป็น -5 ถึง 10 -->
+                <div class="water-slider-group"><label>ปรับอุณหภูมิ: <span id="sauna-label-AdjTemp2">0.0</span> </label><input type="range" id="sauna-slider-AdjTemp2" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="sauna-ntc2-inputs-box" style="display: none;">
+                <div class="water-input-item"><label>NTC 2 Beta</label><input type="number" id="sauna-input2-beta" placeholder="3545"></div>
+                <div class="water-input-item"><label>NTC 2 R25</label><input type="number" id="sauna-input2-r25" placeholder="10000"></div>
+                <div class="water-input-item"><label>R 2 Series</label><input type="number" id="sauna-input2-rfixed" placeholder="10000"></div>
+            </div>
+        </div>
+
+        <!-- กล่องยูนิตใหญ่ NTC 3 (ซ่อนทั้งหมดรวมสวิตช์และสไลเดอร์ เพื่อรอกระบวนการเช็กเวอร์ชันจาก JavaScript) -->
+        <div id="sauna-ntc3-master-box" style="display: none; margin-top: 14px;">
+            <div class="water-control-row" style="display: none;">
+                <div class="water-toggle-group" style="display: none;"><label></label><label class="sauna-switch">NTC 3</label><label class="sauna-switch"><input type="checkbox" id="sauna-toggle-NE3" checked><span class="sauna-slider"></span></label></div>
+                <!-- ปรับช่วงค่าชดเชยอุณหภูมิเป็น -5 ถึง 10 -->
+                <div class="water-slider-group" style="display: none;"><label>ปรับอุณหภูมิ: <span id="sauna-label-AdjTemp3">0.0</span> </label><input type="range" id="sauna-slider-AdjTemp3" min="-5" max="10" step="0.1" value="0.0" class="water-range-slider"></div>
+            </div>
+            <div class="water-ntc-grid-layout" id="sauna-ntc3-inputs-box" style="display: none;">
+                <div class="water-input-item"><label>NTC 3 Beta</label><input type="number" id="sauna-input3-beta" placeholder="3545"></div>
+                <div class="water-input-item"><label>NTC 3 R25</label><input type="number" id="sauna-input3-r25" placeholder="10000"></div>
+                <div class="water-input-item"><label>R 3 Series</label><input type="number" id="sauna-input3-rfixed" placeholder="10000"></div>
+            </div>
+        </div>
+
+        <div class="water-action-end"><span id="DPsauna-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span><button id="btn-save-sauna-config" class="water-form-save-btn">บันทึกจอแสดงผลซาวน่า</button></div>
+    </div>
+</div>
+
+
+					</div>
+
 					
-					<div id="panel-hot" class="dynamic-control-panel">
-						<div class="water-parameter-form-box themed-hot-panel">
-							<h3 class="water-form-header">ตู้ควบคุมระบบ บ่อน้ำร้อน</h3>
-							<div class="water-control-row">
-								<div class="water-toggle-group">
-									<label>เปิด-ปิด LED</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-led" checked><span class="sauna-slider"></span></label>
-								</div>
-								<div class="water-slider-group">
-									<label>ระดับความสว่าง LED: <span id="hot-label-bright">70</span> (brightness)</label><input type="range" id="hot-slider-bright" min="1" max="255" value="70" class="water-range-slider">
+					<div id="inner-tab-content-control" class="inner-panel-view" style="display: none;">
+    
+						<!-- ยกชุดโครงสร้างหน้ากากตู้ซาวน่าเดิมของคุณมาวางเป๊ะๆ คง ID เก่า: panel-sauna -->
+						<div id="panel-CTsauna" class="dynamic-control-panel" style="display: none; width: 100%;">
+							<div class="control-panel-border-box">
+								<div class="control-panel-grid12x6">
+									<div class="grid-item-container area-r1-online"><div class="led-group-left"><div class="led-node red" id="led-9"></div><span class="led-mini-label">Online</span></div></div>
+									<div class="grid-item-container area-r1-overheat"><div class="led-node red" id="led-8"></div><span class="status-label">Overheat</span></div>
+									<div class="grid-item-container area-r1-wait"><div class="led-node red" id="led-2"></div><span class="status-label">Wait</span></div>
+									<div class="grid-item-container area-r1-interlock"><div class="led-node red" id="led-7"></div><span class="status-label">Interlock</span></div>
+									<div class="grid-item-container area-r1-lastupdate"><span class="status-label" id="panel-sauna-update">--:--:--</span></div>
+									<div class="grid-item-container area-r23-display-time"><div class="seven-segment" id="sauna-timer">--:--</div><span class="display-label">Time Remaining</span></div>
+									<div class="grid-item-container area-r2-heater"><div class="led-node red" id="led-3"></div><span class="status-label" style="font-size: 14px !important;">⚡</span></div>
+									<div class="grid-item-container area-r3-ntc"><div class="led-node red" id="led-6"></div><span class="status-label" style="font-size: 14px !important;">🌡️</span></div>
+									<div class="grid-item-container area-r23-display-temp"><div class="seven-segment" id="sauna-temp">---°C</div><span class="display-label">Room Temperature</span></div>
+									<div class="grid-item-container area-r4-blank1">
+										<label class="sauna-switch"><input type="checkbox" id="Sauna-toggle-Display" checked><span class="sauna-slider"></span></label>
+										<span class="status-label">เปิด-ปิด Display</span>
+									</div>
+									<div class="grid-item-container area-r4-led-a"><div class="led-node red" id="led-4"></div><span class="status-label">A</span></div>
+									<div class="grid-item-container area-r4-led-b"><div class="led-node red" id="led-5"></div><span class="status-label">B</span></div>
+									<div class="grid-item-container area-r4-led-light"><div class="led-node red" id="led-1"></div><span class="status-label">Light</span></div>
+									<div class="grid-item-container area-r4-blank2"></div>
+									<div class="grid-item-container area-r56-btn-cf"><button class="btn-panel btn-circle-unit" id="btn-unit"><div class="unit-toggle-top-row">°C</div><div class="unit-toggle-bottom-row">°F</div></button></div>
+									<div class="grid-item-container area-r56-btn-mode"><button class="btn-panel btn-circle-text" id="btn-mode">MODE</button></div>
+									<div class="grid-item-container area-r56-btn-light"><button class="btn-panel btn-circle-text" id="btn-light">LIGHT</button></div>
+									<div class="grid-item-container area-r56-btn-power"><button class="btn-panel btn-circle-stop" id="btn-power"><span class="red-square-icon"></span></button></div>
 								</div>
 							</div>
-							<div class="water-control-row" style="margin-top: 14px;">
-								<div class="water-toggle-group">
-									<label>ตั้งเวลาเปิด-ปิด</label><label class="sauna-switch"><input type="checkbox" id="hot-toggle-auto" checked><span class="sauna-slider"></span></label>
+							
+							<div class="sauna-parameter-form-box">
+								<h3 class="form-section-header">การตั้งค่าระบบซาวน่า&nbsp;<label id="CTsaunaLabelVer"></label></h3>
+								<div class="form-inputs-layout-grid">
+									<div class="input-field-group"><label>อุณหภูมิเป้าหมาย</label><input type="number" id="input-temp-target" min="25" max="115" step="1" placeholder="50"></div>
+									<div class="input-field-group"><label>ความต่างอุณหภูมิ</label><input type="number" id="input-hysteresis" min="1" max="10" step="1" placeholder="1"></div>
+									<div class="input-field-group">
+										<label>เวลา Count Down </label>
+										<div class="countdown-stepper-container" style="display: flex; align-items: center; gap: 4px; width: 100%;">
+											<button type="button" id="btn-countdown-minus" class="sauna-step-action-btn">-</button>
+											<input type="text" id="input-countdown" placeholder="01:00" readonly style="text-align: center; font-family: monospace; font-weight: 700; flex: 1;">
+											<button type="button" id="btn-countdown-plus" class="sauna-step-action-btn">+</button>
+										</div>
+									</div>
+									<div class="input-field-group"><label>NTC Beta</label><input type="number" id="input-ntc-beta" step="1" placeholder="3950"></div>
+									<div class="input-field-group"><label>NTC R25</label><input type="number" id="input-ntc-r25" step="1" placeholder="10000"></div>
+									<div class="input-field-group"><label>R Series</label><input type="number" id="input-rseries" step="1" placeholder="10000"></div>
 								</div>
-								<div class="water-time-inputs">
-									<div class="time-box-item"><label>เวลาเปิด (ON)</label><input type="time" id="hot-time-on" value="09:00"></div>
-									<div class="time-box-item"><label>เวลาปิด (OFF)</label><input type="time" id="hot-time-off" value="09:01"></div>
+								<div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+									<span id="CTsauna-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
+									<button id="btn-save-CTsauna-config" class="sauna-form-save-btn">บันทึกตั้งค่าซาวน่า</button>
 								</div>
-							</div>
-							<div class="water-ntc-grid-layout">
-								<div class="water-input-item"><label>NTC Beta</label><input type="number" id="hot-input-beta" placeholder="3545"></div>
-								<div class="water-input-item"><label>NTC R25</label><input type="number" id="hot-input-r25" placeholder="10000"></div>
-								<div class="water-input-item"><label>R Series</label><input type="number" id="hot-input-rfixed" placeholder="10000"></div>
-							</div>
-							<div class="water-action-end">
-								<span id="hot-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
-								<button id="btn-save-hot-config" class="water-form-save-btn">บันทึกตั้งค่าน้ำร้อน</button>
 							</div>
 						</div>
-					</div>
-					<div id="panel-cold" class="dynamic-control-panel">
-						<div class="water-parameter-form-box themed-cold-panel">
-							<h3 class="water-form-header">ตู้ควบคุมระบบ บ่อน้ำเย็น</h3>
-							<div class="water-control-row">
-								<div class="water-toggle-group"><label>เปิด-ปิด LED</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-led" checked><span class="sauna-slider"></span></label></div>
-								<div class="water-slider-group"><label>ระดับความสว่าง LED: <span id="cold-label-bright">70</span> (brightness)</label><input type="range" id="cold-slider-bright" min="1" max="255" value="70" class="water-range-slider"></div>
-							</div>
-							<div class="water-control-row" style="margin-top: 14px;">
-								<div class="water-toggle-group">
-									<label>ตั้งเวลาเปิด-ปิด</label><label class="sauna-switch"><input type="checkbox" id="cold-toggle-auto" checked><span class="sauna-slider"></span></label>
-								</div>
-								<div class="water-time-inputs">
-									<div class="time-box-item"><label>เวลาเปิด (ON)</label><input type="time" id="cold-time-on" value="09:00"></div>
-									<div class="time-box-item"><label>เวลาปิด (OFF)</label><input type="time" id="cold-time-off" value="09:01"></div>
+						<div id="panel-CThot" style="display: none;">
+							<div class="sauna-parameter-form-box">
+								<div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+									<span id="CThot-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
+									<button id="btn-save-CThot-config" class="sauna-form-save-btn">บันทึกตั้งค่าบ่อน้ำร้อน</button>
 								</div>
 							</div>
-							<div class="water-ntc-grid-layout">
-								<div class="water-input-item"><label>NTC Beta</label><input type="number" id="cold-input-beta" placeholder="3545"></div>
-								<div class="water-input-item"><label>NTC R25</label><input type="number" id="cold-input-r25" placeholder="10000"></div>
-								<div class="water-input-item"><label>R Series</label><input type="number" id="cold-input-rfixed" placeholder="10000"></div>
-							</div>
-							<div class="water-action-end">
-								<span id="cold-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
-								<button id="btn-save-cold-config" class="water-form-save-btn">บันทึกตั้งค่าน้ำเย็น</button>
+						</div>
+						<div id="panel-CTcold" style="display: none;">
+							<div class="sauna-parameter-form-box">
+								<div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+									<span id="CTcold-save-status" class="save-success-toast"></span><span>&nbsp;&nbsp;</span>
+									<button id="btn-save-CTcold-config" class="sauna-form-save-btn">บันทึกตั้งค่าบ่อน้ำเย็น</button>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -217,12 +442,13 @@
 			</div>
 		</div>
 	</div>
-
-    <script type="module" src="app-control.js"></script> 
-    <script type="module" src="app-read.js"></script>  
-    <script type="module" src="sauna-read.js"></script>
-    <script type="module" src="sauna-send.js"></script>
-    <script type="module" src="water-read.js"></script>
-    <script type="module" src="water-send.js"></script>
+	
+<script type="module" src="display-read.js"></script>
+<script type="module" src="display-send.js"></script>
+<script type="module" src="control-sauna-read.js"></script>
+<script type="module" src="control-sauna-send.js"></script>
+<script type="module" src="app-read.js"></script>  
+<script type="module" src="app-control.js"></script>  
+	
 </body>
 </html>

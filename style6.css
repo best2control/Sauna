@@ -1,0 +1,312 @@
+/* ==========================================================================
+   STYLE6.CSS: CENTRALIZED TABS & DIAGNOSTIC LAYOUTS (มหาชัย ซาวน่า 6-BOARD UI)
+   ========================================================================== */
+
+/* --- 1. แถบหัวแผงบอกสถานะบอร์ดคู่กลางจอ (Twin Board Status Header Strip) --- */
+.central-header-strip {
+    background-color: #f5f2eb;
+    padding: 14px 20px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #f5ece1;
+}
+
+.central-header-strip h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.board-twin-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8c8273;
+}
+
+.badge-item label {
+    font-weight: 800;
+}
+
+.badge-divider {
+    color: #efeae4;
+}
+
+/* --- 2. แถบเมนูปุ่มกดสำหรับสลับแท็บย่อย (Monitor / Display / Control Config) --- */
+.central-nav-wrapper {
+    display: flex;
+    background: #eef0f3;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    gap: 4px;
+    width: 100%;
+}
+
+.inner-tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8c8273;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.inner-tab-btn.active {
+    background: #ffffff;
+    color: #c25e00;
+    box-shadow: 0 2px 6px rgba(194, 94, 0, 0.08);
+}
+
+/* --- 3. กลไกคุมการสลับเปิด-ปิดเนื้อหาแท็บ และแอนิเมชัน Smooth Fade --- */
+.inner-panel-view {
+    display: none !important;
+    width: 100%;
+}
+
+.inner-panel-view.active-view {
+    display: block !important;
+    animation: cleanInnerFade 0.25s ease-out;
+}
+
+@keyframes cleanInnerFade {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 4. ดีไซน์ตัวกล่องการ์ดและแถบร้ายแรงกระพริบประจำแผง Monitor --- */
+.device-card {
+    background: #fdfbf7;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #efeae4;
+}
+
+.card-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.device-id {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.role-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-body {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #8c8273;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.card-alert-bar {
+    background-color: #fff5f5;
+    padding: 12px 20px;
+    border-top: 1px solid #fdedec;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: alertPulse 2s infinite;
+}
+
+.alert-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ef4444;
+}
+
+.total-error-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+@keyframes alertPulse {
+    0% { background-color: #fff5f5; }
+    50% { background-color: #ffe3e3; }
+    100% { background-color: #fff5f5; }
+}
+
+.error-expandable {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #f7f5f0;
+    transition: max-height 0.3s ease-out;
+}
+
+.device-card.active .error-expandable {
+    max-height: 400px;
+    border-top: 1px solid #efeae4;
+}
+
+.error-list-wrapper {
+    padding: 18px 20px;
+}
+
+.error-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8c8273;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.error-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #efeae4;
+}
+
+.error-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.error-badge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-safe { background-color: #e8f8f0; color: #2ecc71; }
+.badge-danger { background-color: #fdedec; color: #ef4444; }
+
+
+/* --- 5. ธีมสีแยกตามประเภทตู้ (Hot Water / Cold Water / Sauna Room) --- */
+
+/* ♨️ ธีมบ่อน้ำร้อน (Hot Panel) */
+.central-header-strip.themed-hot-panel,
+.water-parameter-form-box.themed-hot-panel,
+.blank-panel-placeholder.themed-hot-panel,
+.central-nav-wrapper.themed-hot-panel {
+    background-color: #fbeee4 !important;
+    border-color: #f5ece1 !important;
+    border-radius: 14px;
+}
+
+.water-parameter-form-box.themed-hot-panel .water-form-header { color: #7f1d1d !important; }
+.water-parameter-form-box.themed-hot-panel label { color: #7f1d1d !important; font-size: 11px; font-weight: 700; }
+.water-parameter-form-box.themed-hot-panel input[type="number"],
+.water-parameter-form-box.themed-hot-panel input[type="time"] { background-color: #fff1f0 !important; border: 1px solid #f1b3b0; }
+
+
+/* ❄️ ธีมบ่อน้ำเย็น (Cold Panel) */
+.central-header-strip.themed-cold-water,
+.water-parameter-form-box.themed-cold-panel,
+.blank-panel-placeholder.themed-cold-panel,
+.central-nav-wrapper.themed-cold-water {
+    background-color: #bae6fd !important;
+    border-color: #7dd3fc !important;
+    border-radius: 14px;
+}
+
+
+/* 🧱 ธีมห้องซาวน่า (Sauna Panel) */
+.central-header-strip.themed-sauna-panel,
+.water-parameter-form-box.themed-sauna-panel,
+.blank-panel-placeholder.themed-sauna-panel,
+.central-nav-wrapper.themed-sauna-panel {
+    background-color: #fce7e6 !important;
+    border-color: #f1b3b0 !important;
+    border-radius: 14px;
+}
+
+.water-parameter-form-box.themed-sauna-panel .water-form-header { color: #7f1d1d !important; }
+.water-parameter-form-box.themed-sauna-panel label { color: #7f1d1d !important; font-size: 11px; font-weight: 700; }
+.water-parameter-form-box.themed-sauna-panel input[type="number"],
+.water-parameter-form-box.themed-sauna-panel input[type="time"] { background-color: #fff1f0 !important; border: 1px solid #f1b3b0; }
+
+
+/* --- 6. Mobile Responsive รองรับหน้าจอขนาดเล็กไม่เกิน 600px --- */
+@media screen and (max-width: 600px) {
+    .central-nav-wrapper {
+        flex-direction: row;
+    }
+     
+    .inner-tab-btn {
+        padding: 8px 4px;
+        font-size: 11px;
+        gap: 2px;
+    }
+     
+    .central-header-strip {
+        padding: 10px 14px;
+    }
+     
+    .board-twin-status-badge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+     
+    .badge-divider {
+        display: none;
+    }
+}

@@ -25,6 +25,16 @@
 .water-parameter-form-box.themed-cold-panel input[type="number"],
 .water-parameter-form-box.themed-cold-panel input[type="time"] { background-color: #f0f9ff !important; border: 1px solid #93c5fd; }
 
+.water-parameter-form-box.themed-sauna-panel {
+    background-color: #fce7e6 !important;
+    border-color: #f1b3b0 !important;
+}
+.water-parameter-form-box.themed-sauna-panel .water-form-header { color: #7f1d1d !important; }
+.water-parameter-form-box.themed-sauna-panel label { color: #7f1d1d !important; font-size: 11px; font-weight: 700; }
+.water-parameter-form-box.themed-sauna-panel input[type="number"],
+.water-parameter-form-box.themed-sauna-panel input[type="time"] { background-color: #fce8e8 !important; border: 1px solid #f1b3b0; }
+.water-parameter-form-box.themed-sauna-panel input[type="combo"] { background-color: #fce8e8 !important; border: 1px solid #f1b3b0; }
+
 .water-form-header { font-size: 15px; font-weight: 800; margin-bottom: 16px; letter-spacing: 0.3px; }
 .water-control-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; }
 .water-toggle-group { display: flex; flex-direction: column; gap: 6px; width: 40%; }
@@ -88,3 +98,5 @@ input:checked + .sauna-slider:before { transform: translateX(22px); }
     display: inline-block;
     vertical-align: middle;     /* จัดแกนสมดุลให้อยู่กึ่งกลางบรรทัดพอดีไอคอนหลัก */
 }
+
+
