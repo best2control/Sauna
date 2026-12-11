@@ -1,0 +1,332 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  margin: 0;
+  padding: 20px;
+}
+
+.monitor-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.monitor-hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   1. การ์ด Monitor ทั้ง 3 โซน (.device-card-*)
+   ========================================== */
+.dynamic-control-panel {
+  width: 100%;
+}
+
+.device-card-hot,
+.device-card-cold,
+.device-card-sauna {
+  border-radius: 14px;
+  padding: 20px;
+  width: 100%;
+  border: 1px solid transparent;
+}
+
+/* --- ธีมสี Hot Water --- */
+.device-card-hot {
+  background-color: #fbeee4 !important;
+  border-color: #f3ceb6 !important;
+}
+.device-card-hot .monitor-device-id,
+.device-card-hot .monitor-stat-value {
+  color: #9a4312 !important;
+}
+.device-card-hot .monitor-role-badge {
+  background-color: #fff9f5;
+  color: #9a4312;
+  border: 1px solid #f3ceb6;
+}
+.device-card-hot .monitor-error-wrapper {
+  border-top: 1px solid #f3ceb6;
+}
+.device-card-hot .monitor-filter-bar select,
+.device-card-hot .monitor-filter-bar input {
+  background-color: #fff9f5 !important;
+  border: 1px solid #f3ceb6 !important;
+  color: #9a4312 !important;
+}
+.device-card-hot .monitor-range-info {
+  color: #9a4312 !important;
+}
+
+/* --- ธีมสี Cold Water --- */
+.device-card-cold {
+  background-color: #bae6fd !important;
+  border-color: #93c5fd !important;
+}
+.device-card-cold .monitor-device-id,
+.device-card-cold .monitor-stat-value {
+  color: #1e40af !important;
+}
+.device-card-cold .monitor-role-badge {
+  background-color: #f0f9ff;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+.device-card-cold .monitor-error-wrapper {
+  border-top: 1px solid #93c5fd;
+}
+.device-card-cold .monitor-filter-bar select,
+.device-card-cold .monitor-filter-bar input {
+  background-color: #f0f9ff !important;
+  border: 1px solid #93c5fd !important;
+  color: #1e40af !important;
+}
+.device-card-cold .monitor-range-info {
+  color: #1e40af !important;
+}
+
+/* --- ธีมสี Sauna --- */
+.device-card-sauna {
+  background-color: #fce7e6 !important;
+  border-color: #f1b3b0 !important;
+}
+.device-card-sauna .monitor-device-id,
+.device-card-sauna .monitor-stat-value {
+  color: #7f1d1d !important;
+}
+.device-card-sauna .monitor-role-badge {
+  background-color: #fce8e8;
+  color: #7f1d1d;
+  border: 1px solid #f1b3b0;
+}
+.device-card-sauna .monitor-error-wrapper {
+  border-top: 1px solid #f1b3b0;
+}
+.device-card-sauna .monitor-filter-bar select,
+.device-card-sauna .monitor-filter-bar input {
+  background-color: #fce8e8 !important;
+  border: 1px solid #f1b3b0 !important;
+  color: #7f1d1d !important;
+}
+.device-card-sauna .monitor-range-info {
+  color: #7f1d1d !important;
+}
+
+/* ==========================================
+   2. ส่วนหัวการ์ด Monitor และแถบเลือกวันที่ / เดือน
+   ========================================== */
+.monitor-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.monitor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monitor-device-id {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.monitor-chart-toggle {
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.75);
+  transition: transform 0.15s, background-color 0.15s;
+  user-select: none;
+}
+
+.monitor-chart-toggle:hover {
+  transform: scale(1.08);
+  background-color: #ffffff;
+}
+
+.monitor-role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.monitor-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.monitor-filter-bar select,
+.monitor-filter-bar input[type="date"],
+.monitor-filter-bar input[type="month"] {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.monitor-range-info {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================
+   3. ส่วนแสดงสถิติชั่วโมงทำงาน Monitor
+   ========================================== */
+.monitor-card-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.monitor-stat-row {
+  background-color: rgba(255, 255, 255, 0.72);
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monitor-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.monitor-stat-value {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   4. ส่วนรายการ Error Monitor 5 รายการ
+   ========================================== */
+/* ==========================================
+   4. ส่วนรายการ Error Monitor 5 รายการ (จัดให้เท่ากันทุกกล่อง)
+   ========================================== */
+.monitor-error-wrapper {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.monitor-error-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* บังคับ 5 ช่องกว้างเท่ากันเป๊ะ */
+  gap: 8px;
+}
+
+.monitor-error-item {
+  background-color: rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* ดันชื่อไว้บนสุด และดันตัวเลขลงล่างสุดเสมอ */
+  align-items: center;
+  text-align: center;
+  min-height: 62px; /* กำหนดความสูงขั้นต่ำให้เท่ากันทุกกล่อง */
+  gap: 6px;
+}
+
+.monitor-error-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.monitor-error-count {
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: auto; /* ยึดตัวเลขให้อยู่ระดับเดียวกันทุกกล่อง */
+}
+   
+   
+.monitor-error-count.normal {
+  color: #16a34a;
+}
+
+.monitor-error-count.alert {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 1px 8px;
+  border-radius: 12px;
+}
+
+/* ==========================================
+   5. กล่องแสดงกราฟอุณหภูมิ Monitor แยก 2 กล่อง (#Chart-DP / #Chart-CT)
+   ========================================== */
+.monitor-chart-box {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.monitor-chart-box:has(> [style*="display: none"]) {
+  display: none !important;
+}
+
+.monitor-chart-canvas-wrap {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  width: 100% !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================
+   6. รองรับหน้าจอมือถือ (Responsive <= 600px)
+   ========================================== */
+@media screen and (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .monitor-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .monitor-filter-bar select,
+  .monitor-filter-bar input,
+  .monitor-range-info {
+    width: 100% !important;
+  }
+
+  .monitor-card-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .monitor-stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .monitor-error-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -19,7 +19,10 @@
 	<link rel="stylesheet" href="style4.css">
 	<link rel="stylesheet" href="style5.css">
 	<link rel="stylesheet" href="style6.css">
+	<link rel="stylesheet" href="style7.css">
     <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 
@@ -95,90 +98,147 @@
 						<button id="tab-btn-display" class="inner-tab-btn" onclick="window.switchInnerTab('display')">Display</button>
 						<button id="tab-btn-control" class="inner-tab-btn" onclick="window.switchInnerTab('control')">Control</button>
 					</div>
-					<div id="inner-tab-content-monitor" class="inner-panel-view active-view" style="display: none;">
-						<div id="panel-monitor-hot" class="dynamic-control-panel" style="display: none !important;">
-							<div class="device-card-hot" data-device-id="" data-device-role="">
-								<div class="card-header">
-									<div class="header-left">
-										<span class="device-id"></span>
-										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
-									</div>
-									<span class="role-badge">Hot Water</span>
-								</div>
-								<div class="card-body">
-									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Heater Online</span><span class="stat-value">--:--</span></div>
-								</div>
-								<div class="error-expandable">
-									<div class="error-list-wrapper">
-										<div class="error-list">
-											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div id="panel-monitor-cold" class="dynamic-control-panel" style="display: none !important;">
-							<div class="device-card-cold" data-device-id="" data-device-role="">
-								<div class="card-header">
-									<div class="header-left">
-										<span class="device-id"></span>
-										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
-									</div>
-									<span class="role-badge">Cold Water</span>
-								</div>
-								<div class="card-body">
-									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Chiller Online</span><span class="stat-value">--:--</span></div>
-								</div>
-								<div class="error-expandable">
-									<div class="error-list-wrapper">
-										<div class="error-list">
-											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div id="panel-monitor-sauna" class="dynamic-control-panel" style="display: none !important;">
-							<div class="device-card-sauna" data-device-id="" data-device-role="">
-								<div class="card-header">
-									<div class="header-left">
-										<span class="device-id"></span>
-										<span class="chart-toggle-icon" title="ดูข้อมูลกราฟอุณหภูมิ">📊</span>
-									</div>
-									<span class="role-badge">Sauna</span>
-								</div>
-								<div class="card-body">
-									<div class="stat-row"><span class="stat-label">Display Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Control Online:</span><span class="stat-value">--:--</span></div>
-									<div class="stat-row"><span class="stat-label">Heater Online</span><span class="stat-value">--:--</span></div>
-								</div>
-								<div class="error-expandable">
-									<div class="error-list-wrapper">
-										<div class="error-list">
-											<div class="error-item"><span class="error-name">Overheat Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">I2C Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">Thermo Error</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">NTC Status</span><span class=""></span></div>
-											<div class="error-item"><span class="error-name">System Lockdown</span><span class=""></span></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					<div id="inner-tab-content-monitor" class="inner-panel-view" style="display: none;">
+  
+  <!-- โซน 1: Hot Water -->
+  <div id="panel-monitor-hot" class="dynamic-control-panel" style="display: none;">
+    <div class="device-card-hot" data-device-id="" data-device-role="">
+      <div class="monitor-card-header">
+        <div class="monitor-header-left">
+          <span class="monitor-device-id"></span>
+          <span class="monitor-chart-toggle" title="ดูกราฟอุณหภูมิ Monitor">📊</span>
+        </div>
+        <span class="monitor-role-badge">Hot Water</span>
+      </div>
+
+      <div class="monitor-filter-bar">
+		<select class="monitor-period-select">
+		<option value="daily">Monitor รายวัน</option>
+		<option value="monthly">Monitor รายเดือน</option>
+		</select>
+		<input type="date" class="monitor-date-input" />
+		<input type="month" class="monitor-month-input monitor-hidden" />
+		<span class="monitor-range-info"></span>
+	  </div>
+
+      <div class="monitor-card-body">
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Display Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Control Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Heater Online:</span><span class="monitor-stat-value">--:--</span></div>
+      </div>
+
+      <div class="monitor-error-section">
+        <div class="monitor-error-wrapper">
+          <div class="monitor-error-list">
+            <div class="monitor-error-item"><span class="monitor-error-name">Overheat Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">I2C Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">Thermo Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">NTC Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">System Lockdown</span><span class="monitor-error-count">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- ปิด #panel-monitor-hot ครบสมบูรณ์ -->
+
+  <!-- โซน 2: Cold Water -->
+  <div id="panel-monitor-cold" class="dynamic-control-panel" style="display: none;">
+    <div class="device-card-cold" data-device-id="" data-device-role="">
+      <div class="monitor-card-header">
+        <div class="monitor-header-left">
+          <span class="monitor-device-id"></span>
+          <span class="monitor-chart-toggle" title="ดูกราฟอุณหภูมิ Monitor">📊</span>
+        </div>
+        <span class="monitor-role-badge">Cold Water</span>
+      </div>
+
+      <div class="monitor-filter-bar">
+		<select class="monitor-period-select">
+		<option value="daily">Monitor รายวัน</option>
+		<option value="monthly">Monitor รายเดือน</option>
+		</select>
+		<input type="date" class="monitor-date-input" />
+		<input type="month" class="monitor-month-input monitor-hidden" />
+		<span class="monitor-range-info"></span>
+	  </div>
+
+
+      <div class="monitor-card-body">
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Display Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Control Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Chiller Online:</span><span class="monitor-stat-value">--:--</span></div>
+      </div>
+
+      <div class="monitor-error-section">
+        <div class="monitor-error-wrapper">
+          <div class="monitor-error-list">
+            <div class="monitor-error-item"><span class="monitor-error-name">Overheat Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">I2C Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">Thermo Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">NTC Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">System Lockdown</span><span class="monitor-error-count">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- ปิด #panel-monitor-cold ครบสมบูรณ์ -->
+
+  <!-- โซน 3: Sauna -->
+  <div id="panel-monitor-sauna" class="dynamic-control-panel" style="display: none;">
+    <div class="device-card-sauna" data-device-id="" data-device-role="">
+      <div class="monitor-card-header">
+        <div class="monitor-header-left">
+          <span class="monitor-device-id"></span>
+          <span class="monitor-chart-toggle" title="ดูกราฟอุณหภูมิ Monitor">📊</span>
+        </div>
+        <span class="monitor-role-badge">Sauna</span>
+      </div>
+
+      <div class="monitor-filter-bar">
+		<select class="monitor-period-select">
+		<option value="daily">Monitor รายวัน</option>
+		<option value="monthly">Monitor รายเดือน</option>
+		</select>
+		<input type="date" class="monitor-date-input" />
+		<input type="month" class="monitor-month-input monitor-hidden" />
+		<span class="monitor-range-info"></span>
+	  </div>
+
+
+      <div class="monitor-card-body">
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Display Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Control Online:</span><span class="monitor-stat-value">--:--</span></div>
+        <div class="monitor-stat-row"><span class="monitor-stat-label">Heater Online:</span><span class="monitor-stat-value">--:--</span></div>
+      </div>
+
+      <div class="monitor-error-section">
+        <div class="monitor-error-wrapper">
+          <div class="monitor-error-list">
+            <div class="monitor-error-item"><span class="monitor-error-name">Overheat Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">I2C Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">Thermo Error</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">NTC Status</span><span class="monitor-error-count">0</span></div>
+            <div class="monitor-error-item"><span class="monitor-error-name">System Lockdown</span><span class="monitor-error-count">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- ปิด #panel-monitor-sauna ครบสมบูรณ์ -->
+
+  <!-- กล่องแสดงกราฟอุณหภูมิ Monitor แยก 2 กล่อง (#Chart-DP / #Chart-CT) -->
+  <div class="monitor-chart-box">
+    <div class="monitor-chart-canvas-wrap" id="Chart-DP" style="display: none;"></div>
+  </div>
+  <div class="monitor-chart-box">
+    <div class="monitor-chart-canvas-wrap" id="Chart-CT" style="display: none;"></div>
+  </div>
+
+</div><!-- ปิด #inner-tab-content-monitor ครบสมบูรณ์ -->
+
+					
+					
 					<div id="inner-tab-content-display" class="inner-panel-view" style="display: none;">
+					
         
 <!-- ================= ♨️ [Draft ครั้งที่ 16] จอแสดงผลบ่อน้ำร้อน ================= -->
 <div id="panel-DPhot" class="dynamic-control-panel" style="display: none !important;">
@@ -449,6 +509,7 @@
 <script type="module" src="control-sauna-send.js"></script>
 <script type="module" src="app-read.js"></script>  
 <script type="module" src="app-control.js"></script>  
+<script type="module" src="app-monitor.js"></script>
 	
 </body>
 </html>
