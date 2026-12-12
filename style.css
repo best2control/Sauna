@@ -210,14 +210,19 @@ body {
     border-radius: 50%;
 }
 
+
 .card-art-purple .geo-shape {
-    left: 0;
-    bottom: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
     width: 40%;
     height: 50%;
     background-color: #bfaee3;
-    border-top-right-radius: 100%;
+    border-bottom-left-radius: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
+
 
 .timestamp-container {
     display: flex;
